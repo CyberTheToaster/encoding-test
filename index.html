@@ -1,42 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Binary encoding test</title>
-  <style>
-    :root { color-scheme: dark light; font: 16px/1.5 system-ui, sans-serif; }
-    body { max-width: 48rem; margin: 4rem auto; padding: 0 1.25rem; }
-    code { overflow-wrap: anywhere; }
-    .panel { padding: 1rem; border: 1px solid #8886; border-radius: .75rem; }
-  </style>
-</head>
-<body>
-  <h1>Binary encoding test</h1>
-  <p>This page serves a raw binary fixture. It is not a text file and has no character encoding.</p>
-  <section class="panel">
-    <p><a href="./sample.bin" download="sample.bin">Download sample.bin</a></p>
-    <p id="status">Checking fixture…</p>
-    <p>Expected contents: byte values <code>00</code> through <code>FF</code>, repeated four times (1,024 bytes).</p>
-    <p>SHA-256: <code id="hash">calculating…</code></p>
-  </section>
-  <script>
-    (async () => {
-      const status = document.querySelector("#status");
-      try {
-        const response = await fetch("./sample.bin");
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        const data = await response.arrayBuffer();
-        const bytes = new Uint8Array(data);
-        const valid = bytes.length === 1024 && bytes.every((value, index) => value === index % 256);
-        status.textContent = `Fetched ${bytes.length} bytes. Byte pattern: ${valid ? "PASS" : "FAIL"}.`;
-        const digest = await crypto.subtle.digest("SHA-256", data);
-        document.querySelector("#hash").textContent =
-          [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
-      } catch (error) {
-        status.textContent = "Could not fetch fixture: " + error.message;
-      }
-    })();
-  </script>
-</body>
+<html>
+<head></head>
+<body></body>
 </html>
